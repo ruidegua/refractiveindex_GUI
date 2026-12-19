@@ -484,7 +484,10 @@ def test_gui_features_combined():
         # equal allocation regardless of matplotlib's natural-size hint.
         h_nk = app.frame_nk.winfo_height()
         h_eps = app.frame_eps.winfo_height()
-        assert h_nk == h_eps, (
+        # Tk sizes the two grid rows independently and rounds them
+        # separately, so on macOS the frames can differ by one pixel
+        # (284 vs 283) even though the layout is correct.
+        assert abs(h_nk - h_eps) <= 1, (
             f"plot frames have different heights: nk={h_nk}, eps={h_eps}"
         )
 

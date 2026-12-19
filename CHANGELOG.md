@@ -4,6 +4,20 @@ All notable changes to **refractiveindex_GUI** are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.11] - 2026-12-19
+
+### Fixed
+- CI: the three macOS smoke jobs failed while every Windows and Ubuntu job
+  passed. The cause was a one-pixel rounding difference between the two
+  plot frames on macOS (`nk=284` vs `eps=283`): Tk sizes the grid rows
+  independently and rounds them separately, so exact equality was too
+  strict. The assertion now allows a 1-pixel difference.
+  CI had been red on the three runs from 2026-08-11 to 2026-08-15.
+
+### Changed
+- Refreshed the workflow runs after the fix (the macOS job logs of the old
+  runs had expired, so a fresh run was needed to see the actual error).
+
 ## [0.5.10] — 2026-08-15
 
 ### Added
